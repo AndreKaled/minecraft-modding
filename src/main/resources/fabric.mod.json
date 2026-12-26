@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "aprendendo-modding",
+	"version": "${version}",
+	"name": "aprendendo-modding",
+	"description": "Descrição legal :)",
+	"authors": [
+		"André Kaled Duarte Coutinho Andrade"
+	],
+	"contact": {
+		"homepage": "https://github.com/AndreKaled/",
+		"sources": "https://github.com/AndreKaled/"
+	},
+	"license": "MIT-license",
+	"icon": "assets/aprendendo-modding/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.andre.AprendendoModding"
+		],
+		"client": [
+			"com.andre.client.AprendendoModdingClient"
+		]
+	},
+	"mixins": [
+		"aprendendo-modding.mixins.json",
+		{
+			"config": "aprendendo-modding.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
