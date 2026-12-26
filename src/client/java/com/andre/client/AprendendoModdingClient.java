@@ -2,6 +2,8 @@ package com.andre.client;
 
 import net.fabricmc.api.ClientModInitializer;
 
+import java.rmi.registry.Registry;
+
 public class AprendendoModdingClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {

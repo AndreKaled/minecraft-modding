@@ -1,7 +1,9 @@
 package com.andre;
 
+import com.andre.worldgen.SalaSimplesFeature;
 import net.fabricmc.api.ModInitializer;
-
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
 import org.slf4j.Logger;
@@ -21,7 +23,16 @@ public class AprendendoModding implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
-		LOGGER.info("Hello Fabric world!");
+		// registra o mod
+		// BuiltInRegistries.FEATURE_TYPE: a "lista oficial" do Minecraft onde ficam todos os tipos de feature
+		// Identifier.fromNamespaceAndPath(MOD_ID, "sala_simples"): nome único da feature dentro do jogo
+		// vai ficar tipo: aprendendo-modding:sala_simples
+		// SalaSimplesFeature.CODEC: o objeto que diz ao minecraft como criar a SalaSimplesFeature
+		Registry.register(BuiltInRegistries.FEATURE_TYPE,
+				Identifier.fromNamespaceAndPath(MOD_ID, "sala_simples"),
+				SalaSimplesFeature.CODEC);
+
+		LOGGER.info("Mod carregado!");
 	}
 
 	public static Identifier id(String path) {
